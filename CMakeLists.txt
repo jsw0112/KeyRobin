@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.22)
 # Runs on macOS 11 Big Sur and later (including Monterey)
 set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum macOS version")
 
-project(ZoneMapper VERSION 1.0.0 LANGUAGES C CXX)
+project(ZoneMapper VERSION 1.1.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -21,11 +21,11 @@ endif()
 
 juce_add_plugin(ZoneMapper
     COMPANY_NAME "Wilko"
-    BUNDLE_ID "com.wilko.zonemapper"
+    BUNDLE_ID "com.wilko.keyrobin"
     PLUGIN_MANUFACTURER_CODE Wlko
-    PLUGIN_CODE Zmap
-    PRODUCT_NAME "Zone Mapper"
-    VERSION 1.0.0
+    PLUGIN_CODE Krbn
+    PRODUCT_NAME "KeyRobin"
+    VERSION 1.1.0
     IS_SYNTH TRUE
     NEEDS_MIDI_INPUT TRUE
     NEEDS_MIDI_OUTPUT FALSE
@@ -60,7 +60,7 @@ if(ZM_BUILD_TESTS)
     juce_add_console_app(ZMTest PRODUCT_NAME "ZMTest")
     target_sources(ZMTest PRIVATE Tests/ZMTest.cpp Source/Model.cpp Source/PluginProcessor.cpp)
     target_compile_definitions(ZMTest PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 ZM_NO_EDITOR=1
-        JucePlugin_Name="Zone Mapper")
+        JucePlugin_Name="KeyRobin")
     target_link_libraries(ZMTest PRIVATE juce::juce_audio_utils juce::juce_audio_formats
         PUBLIC juce::juce_recommended_config_flags)
 endif()

@@ -1,4 +1,4 @@
-# Zone Mapper v1.0
+# KeyRobin v1.1
 
 A sampled-instrument editor for Mac, in the spirit of the classic Keymap. Runs as a standalone app and as a VST3 / AU instrument.
 
@@ -7,10 +7,10 @@ A sampled-instrument editor for Mac, in the spirit of the classic Keymap. Runs a
 In Terminal:
 
 ```
-curl -fsSL https://raw.githubusercontent.com/jsw0112/Zone-Mapper/main/build-on-mac.sh | bash
+curl -fsSL https://raw.githubusercontent.com/jsw0112/KeyRobin/main/build-on-mac.sh | bash
 ```
 
-That builds everything and leaves `Zone Mapper v1.0 Installer.pkg` on your Desktop.
+That builds everything and leaves `KeyRobin v1.1 Installer.pkg` on your Desktop.
 
 ## Using it
 
@@ -33,7 +33,7 @@ That builds everything and leaves `Zone Mapper v1.0 Installer.pkg` on your Deskt
 - **Tools** works on the selection: root from file name or pitch, fill key gaps, spread across keys, split velocity evenly, make round robins.
 - At the bottom: amp envelope, volume, velocity sensitivity, and round-robin mode (cycle or random, never repeating twice in a row).
 
-**Saving.** **Save** writes a `.zmap` file that points to your samples. **Export** writes an SFZ or Decent Sampler instrument and copies the samples into a folder next to it, so it can be opened by other samplers and moved to other computers.
+**Saving.** **Save** writes a `.keyrobin` file that points to your samples. **Export** writes an SFZ or Decent Sampler instrument and copies the samples into a folder next to it, so it can be opened by other samplers and moved to other computers.
 
 Note names use C3 = MIDI 60 (same as Cubase and Logic).
 

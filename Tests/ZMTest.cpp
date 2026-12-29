@@ -1,4 +1,4 @@
-// Offline tests for Zone Mapper's mapping tools and playback engine.
+// Offline tests for KeyRobin's mapping tools and playback engine.
 #include <juce_audio_utils/juce_audio_utils.h>
 #include "../Source/PluginProcessor.h"
 
@@ -181,7 +181,7 @@ int main()
     std::cout << "Files\n";
     p.edit ([&] (Instrument& ins) { ins.zones = AutoMap::asRoundRobins (rrFiles, 60, 62, 60); ins.zones[1].gainDb = -3.0f; });
     {
-        const auto proj = dir.getChildFile ("Test Kit.zmap");
+        const auto proj = dir.getChildFile ("Test Kit.keyrobin");
         check (p.saveProject (proj).isEmpty() && proj.existsAsFile(), "saves a project");
         ZoneMapperProcessor p2;
         check (p2.loadProject (proj).isEmpty() && p2.getInstrument().zones.size() == 3

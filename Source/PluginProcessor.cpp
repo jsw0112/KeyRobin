@@ -161,7 +161,7 @@ String ZoneMapperProcessor::loadProject (const File& f)
 {
     auto xml = parseXML (f);
     if (xml == nullptr || ! xml->hasTagName ("ZoneMapperInstrument"))
-        return "That isn't a Zone Mapper instrument file.";
+        return "That isn't a KeyRobin instrument file.";
     pushUndoPoint();
     instrument = Instrument::fromTree (ValueTree::fromXml (*xml), f);
     projectFile = f;

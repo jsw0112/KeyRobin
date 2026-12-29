@@ -1,12 +1,12 @@
 #!/bin/bash
-# Builds "Zone Mapper v1.0 Installer.pkg" from the built plugin bundles (macOS only).
+# Builds "KeyRobin v1.1 Installer.pkg" from the built plugin bundles (macOS only).
 # Usage: installer/build-installer.sh <JUCE artefacts Release dir> <output .pkg path>
 set -euo pipefail
 
 ART="$1"
 OUT="$2"
-VERSION="1.0.0"
-NAME="Zone Mapper"
+VERSION="1.1.0"
+NAME="KeyRobin"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 WORK="$(mktemp -d)"
 mkdir -p "$WORK/pkgs"
@@ -27,7 +27,7 @@ make_component () {
 
     pkgbuild --root "$root" \
              --component-plist "$WORK/$id.plist" \
-             --identifier "com.wilko.zonemapper.$id" \
+             --identifier "com.wilko.keyrobin.$id" \
              --version "$VERSION" \
              --install-location "$location" \
              "$WORK/pkgs/$id.pkg"

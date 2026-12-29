@@ -1,10 +1,10 @@
 #!/bin/bash
-# Builds "Zone Mapper v1.0 Installer.pkg" on this Mac and opens it.
+# Builds "KeyRobin v1.1 Installer.pkg" on this Mac and opens it.
 # Run in Terminal:
-#   curl -fsSL https://raw.githubusercontent.com/jsw0112/Zone-Mapper/main/build-on-mac.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/jsw0112/KeyRobin/main/build-on-mac.sh | bash
 set -euo pipefail
 
-echo "== Zone Mapper: building on this Mac =="
+echo "== KeyRobin: building on this Mac =="
 
 # 1. Apple's command line tools (compiler + git). No full Xcode needed.
 if ! xcode-select -p >/dev/null 2>&1 || ! command -v clang >/dev/null 2>&1; then
@@ -16,13 +16,13 @@ if ! xcode-select -p >/dev/null 2>&1 || ! command -v clang >/dev/null 2>&1; then
 fi
 
 # 2. Get (or update) the source code
-WORK="$HOME/Zone-Mapper-build"
+WORK="$HOME/KeyRobin-build"
 if [ -d "$WORK/.git" ]; then
     echo "Updating source in $WORK"
     git -C "$WORK" pull --ff-only -q
 else
     echo "Downloading source to $WORK"
-    git clone -q https://github.com/jsw0112/Zone-Mapper.git "$WORK"
+    git clone -q https://github.com/jsw0112/KeyRobin.git "$WORK"
 fi
 cd "$WORK"
 
@@ -44,15 +44,15 @@ cmake --build build --target ZoneMapper_All -j"$CORES" > build.log 2>&1 || {
 
 # 5. Sign (ad-hoc) and package
 ART="build/ZoneMapper_artefacts/Release"
-for b in "$ART/VST3/Zone Mapper.vst3" "$ART/AU/Zone Mapper.component" "$ART/Standalone/Zone Mapper.app"; do
+for b in "$ART/VST3/KeyRobin.vst3" "$ART/AU/KeyRobin.component" "$ART/Standalone/KeyRobin.app"; do
     codesign --force --deep --sign - "$b"
 done
 
-PKG="$HOME/Desktop/Zone Mapper v1.0 Installer.pkg"
+PKG="$HOME/Desktop/KeyRobin v1.1 Installer.pkg"
 rm -f "$PKG"
 bash installer/build-installer.sh "$ART" "$PKG" > installer.log 2>&1 || { tail -20 installer.log; exit 1; }
 
 echo
-echo "Done! Installer saved to your Desktop: Zone Mapper v1.0 Installer.pkg"
+echo "Done! Installer saved to your Desktop: KeyRobin v1.1 Installer.pkg"
 echo "Opening it now..."
 open "$PKG"

@@ -1211,7 +1211,7 @@ void ZoneMapperEditor::showExportMenu()
 
 void ZoneMapperEditor::openProject()
 {
-    chooser = std::make_unique<FileChooser> ("Open instrument", File::getSpecialLocation (File::userDocumentsDirectory), "*.zmap");
+    chooser = std::make_unique<FileChooser> ("Open instrument", File::getSpecialLocation (File::userDocumentsDirectory), "*.keyrobin");
     chooser->launchAsync (FileBrowserComponent::openMode | FileBrowserComponent::canSelectFiles, [this] (const FileChooser& fc)
     {
         const auto f = fc.getResult();
@@ -1232,13 +1232,13 @@ void ZoneMapperEditor::saveProject (bool saveAs)
         return;
     }
     chooser = std::make_unique<FileChooser> ("Save instrument",
-                                             File::getSpecialLocation (File::userDocumentsDirectory).getChildFile ("My Instrument.zmap"),
-                                             "*.zmap");
+                                             File::getSpecialLocation (File::userDocumentsDirectory).getChildFile ("My Instrument.keyrobin"),
+                                             "*.keyrobin");
     chooser->launchAsync (FileBrowserComponent::saveMode | FileBrowserComponent::warnAboutOverwriting, [this] (const FileChooser& fc)
     {
         auto f = fc.getResult();
         if (f == File()) return;
-        f = f.withFileExtension ("zmap");
+        f = f.withFileExtension ("keyrobin");
         const auto err = processor.saveProject (f);
         setStatus (err.isEmpty() ? "Saved " + f.getFileName() + " (it points to your sample files, so keep them where they are)" : err);
     });
@@ -1307,9 +1307,12 @@ void ZoneMapperEditor::paint (Graphics& g)
     g.fillAll (ZMColours::bg);
     g.setColour (ZMColours::text);
     g.setFont (Font (FontOptions (18.0f, Font::bold)));
-    g.drawText ("ZONE", 14, 0, 60, 48, Justification::centredLeft);
+    g.drawText ("KEY", 14, 0, 44, 48, Justification::centredLeft);
     g.setColour (ZMColours::accent);
-    g.drawText ("MAPPER", 66, 0, 90, 48, Justification::centredLeft);
+    g.drawText ("ROBIN", 52, 0, 64, 48, Justification::centredLeft);
+    g.setColour (ZMColours::dim);
+    g.setFont (Font (FontOptions (11.5f)));
+    g.drawText ("v" + String (JucePlugin_VersionString).upToLastOccurrenceOf (".", false, false), 116, 4, 34, 48, Justification::centredLeft);
 
     g.setColour (ZMColours::panel);
     g.fillRect (0, getHeight() - 124, getWidth(), 124);

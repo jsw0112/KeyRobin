@@ -268,7 +268,7 @@ String Instrument::exportSfz (const File& sfzFile, AudioFormatManager& fm) const
     if (err.isNotEmpty() && names.empty()) return err;
 
     String s;
-    s << "// " << name << " - exported from Zone Mapper\n\n";
+    s << "// " << name << " - exported from KeyRobin\n\n";
     s << "<control>\ndefault_path=" << folderName << "/\n\n";
     s << "<global>\n";
     s << "ampeg_attack=" << String (settings.attackMs / 1000.0f, 4)
