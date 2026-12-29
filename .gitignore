@@ -1,0 +1,4 @@
+build/
+test_out/
+.DS_Store
+zm_test/
